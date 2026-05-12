@@ -1,0 +1,135 @@
+Build a minimal working opinion web app called "VoiceUp" as a single React artifact.
+
+---
+
+## 🎯 Core Purpose
+Let users vote on polls, drop comments, and see a simple
+algorithmic summary of community sentiment. No AI, no backend, no login.
+
+---
+
+## 📄 Sections (Single Page App)
+
+### 1. Topic Feed (Home)
+- 3 pre-seeded topic cards
+- Each card shows: title, scope tag, vote count, comment count
+- Click a card → opens Topic Detail view
+
+### 2. Topic Detail View
+Back button to return to feed
+
+#### A) Poll
+- Radio buttons for answer options
+- Vote button (disabled after voting, stored in localStorage)
+- Show live % bar after voting
+- Show total vote count
+
+#### B) Comments
+- Text input + tag dropdown [ 💡 Improvement | ⚠️ Risk | ✅ Benefit ]
+- Submit adds comment to list instantly
+- Upvote button on each comment (increments count)
+- Sort by: Newest | Top Voted
+
+#### C) Algorithmic Summary Panel
+- Triggered by "Summarize" button (no API, pure logic)
+- Algorithm does this:
+    → Count comment tags: how many Benefit / Risk / Improvement
+    → Find winning poll option by vote count
+    → Calculate sentiment score:
+         Benefit tags = +1 each
+         Risk tags = -1 each
+         Improvement tags = 0
+       Total score > 0 → "Positive"
+       Total score = 0 → "Neutral"
+       Total score < 0 → "Concern-heavy"
+    → Pick top 2 upvoted comments per tag type
+    → Display structured output:
+
+    ┌─────────────────────────────────┐
+    │ 📊 Sentiment: Positive          │
+    │ 🏆 Leading Opinion: [option]    │
+    │ ✅ Top Benefits (2 comments)    │
+    │ ⚠️  Top Risks (2 comments)      │
+    │ 💡 Top Suggestions (2 comments) │
+    │ 📝 Verdict: [auto-generated     │
+    │    string based on score]        │
+    └─────────────────────────────────┘
+
+    Verdict string logic:
+    score >= 3  → "Community strongly supports this"
+    score 1–2   → "Community leans positive with some concerns"
+    score 0     → "Community is divided on this topic"
+    score -1–-2 → "Community sees more risks than benefits"
+    score <= -3 → "Community strongly opposes this"
+
+### 3. Create Topic (Modal or inline form)
+Fields:
+- Title (text input)
+- Scope: [ College | City | National | Global ] (dropdown)
+- Category: [ Education | Tech | Health | Culture | Policy ] (dropdown)
+- Poll question (text input)
+- Poll options: 2 inputs minimum, "+ Add Option" for up to 4
+- Submit → adds topic to feed instantly
+
+---
+
+## 🌱 Scope Expansion Badge Logic
+- 0–49 votes   → 🎓 College
+- 50–199 votes → 🏙️ City
+- 200–999 votes → 🌍 National
+- 1000+ votes  → 🌐 Global
+Update badge automatically as votes increase.
+
+---
+
+## 🎨 Design
+- Clean card layout, fully responsive
+- Scope color coding:
+    College  → Blue
+    City     → Purple
+    National → Orange
+    Global   → Green
+- Font: system-ui or Inter
+- Minimal — no animations, no fluff
+
+---
+
+## 🛠️ Tech
+- React with useState
+- localStorage to persist votes and comments
+- No external libraries except Tailwind classes
+- No API calls of any kind
+
+---
+
+## 📦 Pre-seeded Topics (3)
+
+1. Title: "Should phones be banned in college classrooms?"
+   Scope: College | Category: Education
+   Poll: Yes, always | Only during lectures | No, never
+
+2. Title: "Is remote work hurting social skills?"
+   Scope: City | Category: Culture
+   Poll: Yes, significantly | Somewhat | No, it's fine
+
+3. Title: "Should AI be a mandatory school subject?"
+   Scope: Global | Category: Tech
+   Poll: Yes, from school | Only in college | Not necessary
+
+Pre-add 3 dummy comments per topic with mixed tags and upvote counts
+so the summary works immediately on load.
+
+---
+
+## ❌ Strictly Out of Scope
+- No AI / external API
+- No user accounts or login
+- No database
+- No routing library
+- No backend
+
+---
+
+Build this as a single self-contained React artifact.
+All state in useState + localStorage.
+App must work fully on first load with seed data.
